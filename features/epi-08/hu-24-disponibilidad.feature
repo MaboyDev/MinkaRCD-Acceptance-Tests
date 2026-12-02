@@ -1,6 +1,6 @@
 Feature: Disponibilidad durante el horario de obra
 
-  Como usaurio de obra
+  Como usuario de obra
   Quiero acceder a la plataforma durante mi jornada laboral
   Para gestionar residuos cuando lo necesite
 
@@ -41,11 +41,11 @@ Feature: Disponibilidad durante el horario de obra
 #---------------------------------------------------------------
 
   Scenario Outline: Incumplimiento de la disponibilidad mínima
-    Given el registromensual contiene 200 horas de trabajo
+    Given el registro mensual contiene 200 horas de trabajo
     And se registraron <interrupcion> horas de indisponibilidad dentro del horario
     When se calcula la disponibilidad mensual
     Then la disponibilidad calculada es de <disponibilidad> %
-    And se identifica el incumplimiento dek requisito de disponibilidad
+    And se identifica el incumplimiento del requisito de disponibilidad
 
     Examples:
       | interrupcion | disponibilidad |
