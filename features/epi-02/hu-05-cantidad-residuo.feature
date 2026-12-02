@@ -36,5 +36,15 @@ Background:
     | 1        | carrretillas |
 
 #---------------------------------------------------------------
-    
+  Scenario Outline: Cantidad no válida
+   When el contratista ingresa <cantidad> en la unidad "m^3"
+   And presiona "Continuar"
+   Then el sistema muestra el mensaje "La cantidad debe ser mayor que cero"
+   And el registro permanece en el paso "Cantidad"
+
+  Examples:
+   | cantidad |
+   | 0        |
+   | -0.5     |
+   | -3       |
     
