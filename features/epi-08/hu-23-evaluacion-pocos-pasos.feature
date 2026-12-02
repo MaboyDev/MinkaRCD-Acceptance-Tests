@@ -1,4 +1,4 @@
-Feacture: Evaluación en pocos pasos
+Feature: Evaluación en pocos pasos
 
   Como usuario de obra
   Quiero completar una evaluación rápidamente
@@ -6,9 +6,9 @@ Feacture: Evaluación en pocos pasos
 
 #--------------------------------------------------
 
-  Scenario Outilne: Evaluación dentro del tiempo establecido
+  Scenario Outline: Evaluación dentro del tiempo establecido
     Given el usuario participa en un prueba de uso 
-    Amd dispone de los datos necesarios del residuo
+    And dispone de los datos necesarios del residuo
     And desde evaluar <volumen> m3 de "<material>"
     When completa el registro y obtiene la recomendación
     Then el proceso utiliza un máximo de cuatro pantallas
