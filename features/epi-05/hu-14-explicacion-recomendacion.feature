@@ -1,4 +1,4 @@
-﻿Feature: Explicación de la recomendación
+Feature: Explicación de la recomendación
 
   Como usuario de obra
   Quiero conocer los motivos de la recomendación

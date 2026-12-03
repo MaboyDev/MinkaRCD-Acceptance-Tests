@@ -1,4 +1,4 @@
-﻿Feature: Obtención de la recomendación principal
+Feature: Obtención de la recomendación principal
 
   Como usuario de obra
   Quiero recibir una alternativa recomendada

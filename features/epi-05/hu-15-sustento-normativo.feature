@@ -1,4 +1,4 @@
-﻿Feature: Consulta del sustento normativo
+Feature: Consulta del sustento normativo
 
   Como responsable de RCD
   Quiero consultar el sustento normativo de una alternativa
