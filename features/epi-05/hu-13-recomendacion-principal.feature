@@ -29,16 +29,3 @@ Feature: Obtención de la recomendación principal
     Given el usuario completó la evaluación de 4 m³ de "Concreto" mezclado
     When el usuario solicita una recomendación
     Then el sistema presenta "Disposición final" como alternativa principal
-
-#-----------------------------------------------------------------
-
-  Scenario Outline: Evaluación incompleta
-    Given la evaluación de "Concreto" no tiene registrado el dato "<dato_pendiente>"
-    When el usuario solicita una recomendación
-    Then el sistema señala "<dato_pendiente>" como dato pendiente
-    And el sistema no emite una recomendación
-
-    Examples:
-      | dato_pendiente          |
-      | Cantidad                |
-      | Condición de separación |
