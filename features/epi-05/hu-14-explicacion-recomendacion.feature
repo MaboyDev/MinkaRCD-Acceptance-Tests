@@ -1,3 +1,4 @@
+@EPI-05 @HU-14
 Feature: Explicación de la recomendación
 
   Como usuario de obra
@@ -6,6 +7,7 @@ Feature: Explicación de la recomendación
 
 #-----------------------------------------------------------------
 
+  @normal @CA-01
   Scenario: Factores de una recomendación con costo
     Given el usuario evaluó 4 m³ de "Concreto" fragmentado separado
     And el sistema recomendó "Reutilización en obra" con costo de S/ 60.00
@@ -18,6 +20,7 @@ Feature: Explicación de la recomendación
 
 #-----------------------------------------------------------------
 
+  @alternativo @CA-02
   Scenario: Recomendación sin costo calculado
     Given el usuario evaluó 3 m³ de "Madera" contaminada separada
     And el sistema recomendó "Disposición final" sin tarifa registrada
@@ -27,6 +30,7 @@ Feature: Explicación de la recomendación
 
 #-----------------------------------------------------------------
 
+  @excepcional @CA-03
   Scenario: Explicación sin recomendación previa
     Given el residuo aún no tiene una recomendación
     When el usuario intenta abrir la explicación
