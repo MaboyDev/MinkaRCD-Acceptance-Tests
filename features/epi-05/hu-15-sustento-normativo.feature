@@ -1,3 +1,4 @@
+@EPI-05 @HU-15
 Feature: Consulta del sustento normativo
 
   Como responsable de RCD
@@ -13,6 +14,7 @@ Feature: Consulta del sustento normativo
 
 #-----------------------------------------------------------------
 
+  @normal @CA-01
   Scenario: Sustento de la valorización en planta
     Given la alternativa recomendada es "Valorización en planta"
     When la responsable consulta el sustento normativo
@@ -21,6 +23,7 @@ Feature: Consulta del sustento normativo
 
 #-----------------------------------------------------------------
 
+  @alternativo @CA-02
   Scenario: Alternativa con varias referencias
     Given la alternativa recomendada es "Disposición final"
     When la responsable consulta el sustento normativo
@@ -28,6 +31,7 @@ Feature: Consulta del sustento normativo
 
 #-----------------------------------------------------------------
 
+  @excepcional @CA-03
   Scenario: Alternativa sin referencia registrada
     Given la alternativa recomendada es "Reutilización en obra"
     When la responsable consulta el sustento normativo
