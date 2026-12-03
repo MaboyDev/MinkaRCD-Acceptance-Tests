@@ -1,34 +1,48 @@
 @EPI-05 @HU-13
-Feature: Obtención de la recomendación principal
+Feature: ObtenciÃ³n de la recomendaciÃ³n principal
 
   Como usuario de obra
   Quiero recibir una alternativa recomendada
-  Para decidir qué hacer con mis residuos
+  Para decidir quÃ© hacer con mis residuos
 
   Background:
-    Given la recomendación prioriza la reutilización en obra
-    And luego prioriza la valorización en planta
-    And por último considera la disposición final
+    Given la recomendaciÃ³n prioriza la reutilizaciÃ³n en obra
+    And luego prioriza la valorizaciÃ³n en planta
+    And por Ãºltimo considera la disposiciÃ³n final
 
 #-----------------------------------------------------------------
 
   @normal @CA-01
-  Scenario Outline: Recomendación entre varias alternativas
-    Given el usuario completó la evaluación de 4 m³ de "<material>" <estado> separado
-    When el usuario solicita una recomendación
+  Scenario Outline: RecomendaciÃ³n entre varias alternativas
+    Given el usuario completÃ³ la evaluaciÃ³n de 4 mÂ³ de "<material>" <estado> separado
+    When el usuario solicita una recomendaciÃ³n
     Then el sistema destaca "<recomendada>" como alternativa principal
-    And el sistema muestra las demás alternativas como opciones secundarias
+    And el sistema muestra las demÃ¡s alternativas como opciones secundarias
 
     Examples:
       | material  | estado      | recomendada            |
-      | Concreto  | Fragmentado | Reutilización en obra  |
-      | Concreto  | Contaminado | Valorización en planta |
-      | Cerámicos | Entero      | Valorización en planta |
+      | Concreto  | Fragmentado | ReutilizaciÃ³n en obra  |
+      | Concreto  | Contaminado | ValorizaciÃ³n en planta |
+      | CerÃ¡micos | Entero      | ValorizaciÃ³n en planta |
 
 #-----------------------------------------------------------------
 
   @alternativo @CA-02
-  Scenario: Única alternativa viable como principal
-    Given el usuario completó la evaluación de 4 m³ de "Concreto" mezclado
-    When el usuario solicita una recomendación
-    Then el sistema presenta "Disposición final" como alternativa principal
+  Scenario: Ãšnica alternativa viable como principal
+    Given el usuario completÃ³ la evaluaciÃ³n de 4 mÂ³ de "Concreto" mezclado
+    When el usuario solicita una recomendaciÃ³n
+    Then el sistema presenta "DisposiciÃ³n final" como alternativa principal
+
+#-----------------------------------------------------------------
+
+  @excepcional @CA-03
+  Scenario Outline: EvaluaciÃ³n incompleta
+    Given la evaluaciÃ³n de "Concreto" no tiene registrado el dato "<dato_pendiente>"
+    When el usuario solicita una recomendaciÃ³n
+    Then el sistema seÃ±ala "<dato_pendiente>" como dato pendiente
+    And el sistema no emite una recomendaciÃ³n
+
+    Examples:
+      | dato_pendiente          |
+      | Cantidad                |
+      | CondiciÃ³n de separaciÃ³n |
