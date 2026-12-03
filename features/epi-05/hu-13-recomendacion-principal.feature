@@ -1,3 +1,4 @@
+@EPI-05 @HU-13
 Feature: Obtención de la recomendación principal
 
   Como usuario de obra
@@ -11,6 +12,7 @@ Feature: Obtención de la recomendación principal
 
 #-----------------------------------------------------------------
 
+  @normal @CA-01
   Scenario Outline: Recomendación entre varias alternativas
     Given el usuario completó la evaluación de 4 m³ de "<material>" <estado> separado
     When el usuario solicita una recomendación
@@ -25,6 +27,7 @@ Feature: Obtención de la recomendación principal
 
 #-----------------------------------------------------------------
 
+  @alternativo @CA-02
   Scenario: Única alternativa viable como principal
     Given el usuario completó la evaluación de 4 m³ de "Concreto" mezclado
     When el usuario solicita una recomendación
